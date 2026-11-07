@@ -4,7 +4,8 @@
 #   ./update_tv.sh downstairs   just one
 # Each TV has tvs/NAME.env (git-ignored) with its Smartiflix login and address:
 #   XTREAM_SERVER=http://...  XTREAM_USER=...  XTREAM_PASS=...  TV=192.168.x.x:5555
-# Run after editing lineup.txt, or if channels stop playing (Smartiflix renumbered them).
+# A TV can also have extra channels of its own in lineup.NAME.txt (same format, committed).
+# Run after editing a lineup file, or if channels stop playing (Smartiflix renumbered them).
 # The Mac must be on the same network as the TV, and USB debugging must stay on.
 cd "${0:A:h}"
 setopt pipefail
@@ -18,7 +19,13 @@ for name in $names; do
   [[ -f $env ]] || { echo "no $env"; failed+=$name; continue; }
   echo "== $name"
   python3 -I resolve.py $env out/$name.tsv | tail -2 || { failed+=$name; continue; }
-  python3 -I build_m3u.py $env out/$name.tsv out/$name.m3u $GUIDE
+  tsvs=(out/$name.tsv); rm -f out/$name.extra.tsv
+  if [[ -f lineup.$name.txt ]]; then
+    echo "   + extras from lineup.$name.txt:"
+    python3 -I resolve.py $env out/$name.extra.tsv lineup.$name.txt | tail -2 || { failed+=$name; continue; }
+    tsvs+=out/$name.extra.tsv
+  fi
+  python3 -I build_m3u.py $env out/$name.m3u $GUIDE $tsvs
   tv=$(grep '^TV=' $env | cut -d= -f2)
   adb connect $tv >/dev/null 2>&1
   if [[ $(adb -s $tv get-state 2>/dev/null) == device ]] && adb -s $tv push out/$name.m3u "/sdcard/Download/Home TV.m3u" >/dev/null; then
@@ -31,8 +38,11 @@ done
 if [[ -f out/$PRIMARY.tsv ]] && ! cmp -s out/$PRIMARY.tsv lineup_resolved.tsv; then
   cp out/$PRIMARY.tsv lineup_resolved.tsv
 fi
-if ! git diff --quiet -- lineup.txt lineup_resolved.tsv; then
-  git add lineup.txt lineup_resolved.tsv && git commit -qm "Update lineup" && git push -q
+# extra channels' guide entries go into the shared guide too (no logins in this file)
+cat out/*.extra.tsv(N) /dev/null | awk -F'\t' '$5 != ""' | sort -u > guide_extras.tsv
+git add -N guide_extras.tsv lineup.*.txt(N) 2>/dev/null
+if ! git diff --quiet -- lineup.txt lineup_resolved.tsv guide_extras.tsv lineup.*.txt(N); then
+  git add lineup.txt lineup_resolved.tsv guide_extras.tsv lineup.*.txt(N) && git commit -qm "Update lineup" && git push -q
   echo "Guide channel list updated on GitHub; the guide rebuilds in about a minute."
 fi
 (( $#failed )) && { echo "not updated: $failed"; exit 1; }

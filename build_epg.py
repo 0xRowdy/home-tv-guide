@@ -17,9 +17,10 @@ SOURCES = [
 ]
 KEEP_PAST = dt.timedelta(hours=6)  # so "what just aired" still shows
 
-def load_lineup(path="lineup_resolved.tsv"):
+def load_lineup(paths=("lineup_resolved.tsv", "guide_extras.tsv")):
     wanted = {}
-    for line in open(path, encoding="utf-8"):
+    lines = [l for p in paths if os.path.exists(p) for l in open(p, encoding="utf-8") if l.strip()]
+    for line in lines:
         num, group, name, sid, epg, logo = line.rstrip("\n").split("\t")
         if epg:
             wanted.setdefault(epg, (name, logo))

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [lineup_resolved.tsv, build_epg.py]
+    paths: [lineup_resolved.tsv, guide_extras.tsv, build_epg.py]
 
 permissions:
   contents: read

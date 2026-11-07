@@ -1,6 +1,6 @@
 """Resolve lineup.txt against Smartiflix's stream list and the epgshare01 guide ids.
 
-Usage: python3 resolve.py <tvs/NAME.env> <out.tsv>
+Usage: python3 resolve.py <tvs/NAME.env> <out.tsv> [lineup file, default lineup.txt]
 Reads that TV's Smartiflix login, downloads its stream list and the epgshare01
 US guide channel lists, then writes <out.tsv>
 (number, group, name, stream_id, epg_id, logo) and prints a review table.
@@ -74,7 +74,7 @@ def best_epg(hint, ids):
     cands.sort()
     return (cands[0][1] if cands else None), [c for _, c in cands[1:4]]
 
-def main(env_path, out_path):
+def main(env_path, out_path, lineup_path="lineup.txt"):
     with tempfile.TemporaryDirectory() as tmp:
         streams = json.load(open(fetch_streams(tmp, env_path), encoding="utf-8"))
         ids = [i for url in GUIDES for i in load_ids(fetch_guide_ids(url, tmp))]
@@ -82,22 +82,25 @@ def main(env_path, out_path):
     for s in streams:
         by_name.setdefault(s["name"], []).append(s)
     rows, problems = [], 0
-    for line in open("lineup.txt", encoding="utf-8"):
+    for line in open(lineup_path, encoding="utf-8"):
         if not line.strip() or line.startswith("#"):
             continue
         parts = [p.strip() for p in line.rstrip("\n").split("|")]
         num, group, name, sname, hint = parts[:5]
         logo_override = parts[5] if len(parts) > 5 else ""
-        cat = None
-        if "@" in sname:
+        cat = None; nth = 1
+        if "#" in sname:   # "NAME#2" = the 2nd stream with exactly this name
+            sname, n = sname.rsplit("#", 1); nth = int(n)
+        if "@" in sname:   # "NAME@123" = the stream with this name in category 123
             sname, cat = sname.rsplit("@", 1)
         matches = [s for s in by_name.get(sname, []) if cat is None or s["category_id"] == cat]
-        sid = matches[0]["stream_id"] if matches else None
-        logo = logo_override or (matches[0].get("stream_icon", "") if matches else "")
+        pick = matches[nth - 1] if len(matches) >= nth else None
+        sid = pick["stream_id"] if pick else None
+        logo = logo_override or (pick.get("stream_icon", "") if pick else "")
         epg, alts = best_epg(hint, ids)
         flag = []
         if not sid: flag.append("NO STREAM")
-        if len(matches) > 1: flag.append(f"{len(matches)} same-name streams")
+        if len(matches) > 1 and nth == 1: flag.append(f"{len(matches)} same-name streams")
         if hint and not epg: flag.append("NO GUIDE")
         problems += any(f.startswith("NO ") for f in flag)
         rows.append((num, group, name, sid, epg or "", logo))
@@ -112,4 +115,4 @@ def main(env_path, out_path):
               + ", ".join(r[2] for r in missing))
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
