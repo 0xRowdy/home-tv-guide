@@ -6,8 +6,8 @@
 12	Denver Locals	PBS12 Denver (KBDI)	2162279	KBDI-DT.us_locals1	http://dtil.tmsimg.com/assets/s32356_ll_h15_ac.png?w=360&h=270
 20	Denver Locals	My20 Denver (KTVD)	2162269	KTVD-DT.us_locals1	http://dtil.tmsimg.com/assets/GNLZZGG0028Y3ZQ.png?w=360&h=270
 31	Denver Locals	FOX31 Denver (KDVR)	429439	KDVR-DT.us_locals1	http://photo-tmdb.com/stalker_portal/misc/logos/320/750.jpg?ver=56209
-40	Denver Locals	CBS News Colorado 24/7	2163217		http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
-41	Denver Locals	Denver7 News 24/7	1537041		http://photo-tmdb.com/stalker_portal/misc/logos/320/13797.png?ver=39230
+40	Denver Locals	CBS News Colorado 24/7	1536912	CBS.News.Colorado.roku	http://photo-tmdb.com/stalker_portal/misc/logos/320/13797.png?ver=39230
+41	Denver Locals	Denver7 News 24/7	1537041	Denver7.News.24.7.placeholder	http://photo-tmdb.com/stalker_portal/misc/logos/320/13797.png?ver=39230
 100	News	CNN	324928	CNN.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/234.png?28443
 101	News	HLN	325864	HLN.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/7862.jpg?27877
 102	News	Fox News	324923	Fox.News.Channel.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/3263.png?68159
@@ -20,11 +20,11 @@
 109	News	C-SPAN	324956	CSPAN.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/916.png?90607
 110	News	C-SPAN 2	324957	CSPAN2.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/916.png?90607
 111	News	The Weather Channel	325787	The.Weather.Channel.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/9935.jpg?18630
-112	News	FOX Weather	2163034		http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
+112	News	FOX Weather	2163034	plex.tv.FOX.Weather.plex	http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
 113	News	ABC News Live	324915	ABC.News.Live.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/12623.png?14399
 114	News	CBS News 24/7	2163221	CBS.News.National.Stream.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
-115	News	NBC News NOW	2162831		http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
-116	News	LiveNOW from FOX	324967		http://photo-tmdb.com/stalker_portal/misc/logos/320/1880.jpg?5573
+115	News	NBC News NOW	2162831	plex.tv.NBC.News.NOW.plex	http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
+116	News	LiveNOW from FOX	324967	plex.tv.LiveNOW.from.FOX.plex	http://photo-tmdb.com/stalker_portal/misc/logos/320/1880.jpg?5573
 117	News	BBC News	325846	BBC.News.(North.America).HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/192.png?ver=81217
 118	News	Scripps News	2162706	Scripps.News.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
 200	Entertainment	A&E	325830	A.and.E.HD.East.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/1877.jpg?33312
@@ -123,28 +123,24 @@
 319	Sports	ACC Network	325834	ACC.Network.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8230.png?74859
 320	Sports	beIN Sports	325025	beIN.Sports.USA.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/565.png?36581
 321	Sports	CBS Sports Golazo	648290	CBS.Sports.Golazo.Network.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/2319.png?12170
-322	Sports	Fubo Sports Network	325046		http://photo-tmdb.com/stalker_portal/misc/logos/320/7646.png?59755
+322	Sports	Fubo Sports Network	325046	plex.tv.Fubo.Sports.Network.plex	http://photo-tmdb.com/stalker_portal/misc/logos/320/7646.png?59755
 323	Sports	Fight Network	325048	Fight.Network.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/3942.png?2711
-324	Sports	MAVTV	325887		http://photo-tmdb.com/stalker_portal/misc/logos/320/2351.jpg?11102
+324	Sports	Racer Network (MAVTV)	325887	RACER.Network.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/2351.jpg?11102
 325	Sports	Sportsman Channel	325044	Sportsman.Channel.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/12263.png?58600
 326	Sports	SportsGrid	2162676	SportsGrid.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
 327	Sports	WWE	324992	WWE.Network.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8088.jpg?91127
-328	Sports	Denver Nuggets Channel	2163132		http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
-329	Sports	Colorado Rockies Channel	2163169		http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
+328	Sports	Denver Nuggets Channel	2163132	NBA-DenverNuggets.us	http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
+329	Sports	Colorado Rockies Channel	2163169	MLB-ColoradoRockies.us	http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602
 500	Premium Movies	HBO	325973	HBO.East.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/2279.jpg?55933
-501	Premium Movies	HBO 2	325976	HBO2.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/4009.jpg?12996
-502	Premium Movies	HBO Signature	325972	HBO.Signature.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/9720.jpg?68846
-503	Premium Movies	HBO Family	325974		http://photo-tmdb.com/stalker_portal/misc/logos/320/9729.png?22984
+501	Premium Movies	HBO Hits	325976	HBO.Hits.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/4009.jpg?12996
+502	Premium Movies	HBO Drama	325972	HBO.Drama.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/9720.jpg?68846
 504	Premium Movies	HBO Comedy	325975	HBO.Comedy.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8226.jpg?82955
-505	Premium Movies	HBO Zone	325971	HBO.Zone.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8216.jpg?30214
+505	Premium Movies	HBO Movies	325971	HBO.Movies.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8216.jpg?30214
 506	Premium Movies	HBO West	325990	HBO.West.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/2279.jpg?19723
 510	Premium Movies	Cinemax	325981	Cinemax.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8281.jpg?41462
-511	Premium Movies	MoreMax	325970		http://photo-tmdb.com/stalker_portal/misc/logos/320/8206.jpg?40681
-512	Premium Movies	ActionMax	325984	ActionMAX.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8298.jpg?40083
-513	Premium Movies	ThrillerMax	325979		http://photo-tmdb.com/stalker_portal/misc/logos/320/8281.jpg?41462
-514	Premium Movies	5StarMax	436537	5.StarMAX.HD.East.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/3327.jpg?67411
-515	Premium Movies	MovieMax	325969		http://photo-tmdb.com/stalker_portal/misc/logos/320/8205.jpg?43144
-516	Premium Movies	OuterMax	325967		http://photo-tmdb.com/stalker_portal/misc/logos/320/7744.jpg?14030
+511	Premium Movies	Cinemax Hits	325970	Cinemax.Hits.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8206.jpg?40681
+512	Premium Movies	Cinemax Action	325984	Cinemax.Action.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8298.jpg?40083
+514	Premium Movies	Cinemax Classics	436537	Cinemax.Classics.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/3327.jpg?67411
 520	Premium Movies	Paramount+ with Showtime	325964	Paramount+.with.Showtime.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8130.jpg?20531
 521	Premium Movies	Showtime 2	325966	Showtime.2.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8130.jpg?20531
 522	Premium Movies	Showtime Showcase	325963	Showtime.Showcase.HD.us2	http://photo-tmdb.com/stalker_portal/misc/logos/320/8130.jpg?20531
