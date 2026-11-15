@@ -1,9 +1,9 @@
-# Extra channels for the other house's Living Room TV only (its existing favorites).
+# Extra channels for the other house's Living Room TV only (its existing favorites; now the onn box).
 # Same format as lineup.txt. Decimal numbers place a channel right after a related one.
 
-215.5 | Entertainment | Food Network West      | US: FOOD NETWORK WEST HD |
+215.5 | Entertainment | Food Network West      | US: FOOD NETWORK WEST HD | Food Network +3h
 224.5 | Entertainment | HGTV West              | US: HGTV WEST HD | Home and Garden Pacific
-231.5 | Entertainment | Magnolia Network West  | US: Magnolia Network West (Y) HD |
+231.5 | Entertainment | Magnolia Network West  | US: Magnolia Network West (Y) HD | Magnolia Network +3h
 263   | Entertainment | Dog TV                 | US: DOG TV HD | DOG TV
-613   | Kids & Family | Pokémon 24/7           | 24/7: POKEMON#1 |
-614   | Kids & Family | Pokémon 24/7 (2)       | 24/7: POKEMON#2 |
+613   | Kids & Family | Pokémon 24/7           | 24/7: POKEMON#1 | *
+614   | Kids & Family | Pokémon 24/7 (2)       | 24/7: POKEMON#2 | *

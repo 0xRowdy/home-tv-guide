@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [lineup_resolved.tsv, guide_extras.tsv, build_epg.py]
+    paths: [lineup_resolved.tsv, guide_extras.tsv, build_epg.py, guides.py, guide_sources.txt]
 
 permissions:
   contents: read
@@ -38,3 +38,12 @@ jobs:
         run: gh workflow enable epg.yml --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
+      # Publish anyway, but fail the run (GitHub emails the repo owner) when any
+      # channel's guide is missing or runs out within a day.
+      - name: Every channel has a guide
+        run: |
+          if [ -s missing.txt ]; then
+            echo "::error::Guide missing or under 24 h for $(wc -l < missing.txt) channel(s)"
+            cat missing.txt
+            exit 1
+          fi

@@ -30,6 +30,7 @@ for name in $names; do
   adb connect $tv >/dev/null 2>&1
   if [[ $(adb -s $tv get-state 2>/dev/null) == device ]] && adb -s $tv push out/$name.m3u "/sdcard/Download/Home TV.m3u" >/dev/null; then
     echo "copied to $tv. TiviMate picks it up on next start (or Settings > Playlists > Home TV > Update playlist)."
+    cat $tsvs > out/$name.ontv.tsv   # what this TV now has; its guide ids stay in the shared guide
   else
     echo "could not reach $tv (TV off, different network, or USB debugging off)"; failed+=$name
   fi
@@ -38,8 +39,11 @@ done
 if [[ -f out/$PRIMARY.tsv ]] && ! cmp -s out/$PRIMARY.tsv lineup_resolved.tsv; then
   cp out/$PRIMARY.tsv lineup_resolved.tsv
 fi
-# extra channels' guide entries go into the shared guide too (no logins in this file)
-cat out/*.extra.tsv(N) /dev/null | awk -F'\t' '$5 != ""' | sort -u > guide_extras.tsv
+# The shared guide also covers every TV's extra channels, and the guide ids a TV
+# still has from an older playlist (until that TV is updated). No logins in this file.
+cat out/*.ontv.tsv(N) out/*.extra.tsv(N) /dev/null |
+  awk -F'\t' 'NR == FNR { have[$5] = 1; next } $5 != "" && !have[$5]++' lineup_resolved.tsv - |
+  sort -t$'\t' -k1,1n > guide_extras.tsv
 git add -N guide_extras.tsv lineup.*.txt(N) 2>/dev/null
 if ! git diff --quiet -- lineup.txt lineup_resolved.tsv guide_extras.tsv lineup.*.txt(N); then
   git add lineup.txt lineup_resolved.tsv guide_extras.tsv lineup.*.txt(N) && git commit -qm "Update lineup" && git push -q

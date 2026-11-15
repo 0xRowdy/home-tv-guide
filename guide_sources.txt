@@ -1,0 +1,12 @@
+# Where the guide (XMLTV) comes from. One source per line:
+#   tier | URL | id suffix (optional)
+# resolve.py matches each channel's guide hint against tier 1 first and only looks
+# at tier 2, 3, ... when nothing earlier matches, so adding a source here never
+# changes channels that already have a guide. Tier 0 is matched by call sign only
+# (hints like KUSA-DT). Sources whose channel ids are unreadable codes get an id
+# suffix: their channels are renamed to "Display.Name.suffix" (e.g. CBS.News.Colorado.roku).
+0 | https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz
+1 | https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz
+1 | https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz
+2 | https://epgshare01.online/epgshare01/epg_ripper_PLEX1.xml.gz
+3 | https://i.mjh.nz/Roku/all.xml.gz | roku

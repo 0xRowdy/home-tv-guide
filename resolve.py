@@ -1,16 +1,15 @@
-"""Resolve lineup.txt against Smartiflix's stream list and the epgshare01 guide ids.
+"""Resolve lineup.txt against Smartiflix's stream list and the guide ids (guide_sources.txt).
 
 Usage: python3 resolve.py <tvs/NAME.env> <out.tsv> [lineup file, default lineup.txt]
-Reads that TV's Smartiflix login, downloads its stream list and the epgshare01
-US guide channel lists, then writes <out.tsv>
+Reads that TV's Smartiflix login, downloads its stream list and the guide
+channel lists, then writes <out.tsv>
 (number, group, name, stream_id, epg_id, logo) and prints a review table.
 Stream IDs can differ between accounts, so each TV gets its own file.
 """
-import gzip, json, os, re, sys, tempfile, urllib.request
-import xml.etree.ElementTree as ET
+import json, os, re, sys, tempfile, urllib.request
 
-GUIDES = ["https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-          "https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import guides  # noqa: E402  (guide_sources.txt lists the guide files)
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "TiviMate/5.3.3"})
@@ -24,23 +23,17 @@ def fetch_streams(tmp, env_path):
         f.write(r.read())
     return path
 
-def fetch_guide_ids(url, tmp):
-    """Write id|display-name|programme-count lines for one epgshare01 file."""
-    gz = os.path.join(tmp, "guide.xml.gz")
-    with get(url) as r, open(gz, "wb") as f:
-        f.write(r.read())
+def guide_ids(url, suffix, tmp):
+    """[(id, display name)] of the channels in one guide file that have programmes."""
+    path = guides.download(url, tmp)
     names, cnt = {}, {}
-    for _, el in ET.iterparse(gzip.open(gz), events=("end",)):
+    for el in guides.elements(path, suffix):
         if el.tag == "channel":
             names[el.get("id")] = el.findtext("display-name") or ""
-        elif el.tag == "programme":
+        else:
             cnt[el.get("channel")] = cnt.get(el.get("channel"), 0) + 1
-        el.clear()
-    path = os.path.join(tmp, url.rsplit("/", 1)[1] + ".ids")
-    with open(path, "w", encoding="utf-8") as f:
-        for k, v in names.items():
-            f.write(f"{k}|{v.replace('|', ' ')}|{cnt.get(k, 0)}\n")
-    return path
+    os.remove(path)
+    return [(k, v) for k, v in names.items() if cnt.get(k)]
 
 def norm(s):
     s = s.lower().replace("&", " and ").replace("+", " plus ")
@@ -50,34 +43,37 @@ def norm(s):
 BAD = {"pacific", "west", "alternate", "alt", "español", "espanol", "spanish", "overflow",
        "stream", "streaming", "outer", "market", "en", "sd", "zone", "plus", "latino", "satellite"}
 
-def load_ids(path):
-    out = []
-    for line in open(path, encoding="utf-8"):
-        cid, name, cnt = line.rstrip("\n").rsplit("|", 2)
-        if int(cnt) > 0:
-            out.append((cid, name))
-    return out
-
-def best_epg(hint, ids):
+def best_epg(hint, tiers):
+    """Best guide id for a hint, searching tier 1, then 2, ... (tiers: {tier: [(id, name)]})."""
     if not hint:
         return None, []
-    if re.fullmatch(r"K[A-Z]{3}-(DT|LD)", hint):
+    shift = re.fullmatch(r"(.+?)\s*\+(\d+)h", hint)   # "Food Network +3h": West feed = East 3 h later
+    if shift:
+        base, alts = best_epg(shift.group(1), tiers)
+        return (f"{base}+{shift.group(2)}h" if base else None), alts
+    if re.fullmatch(r"[KW][A-Z]{3}-(DT|LD)", hint):
         return f"{hint}.us_locals1", []
     h = norm(hint)
-    cands = []
-    for cid, name in ids:
-        toks = norm(cid)
-        if all(t in toks for t in h):
-            extra = [t for t in toks if t not in h]
-            penalty = sum(3 for t in extra if t in BAD and t not in h) + len(extra)
-            cands.append((penalty, cid))
-    cands.sort()
-    return (cands[0][1] if cands else None), [c for _, c in cands[1:4]]
+    for tier in sorted(tiers):
+        cands = []
+        for cid, name in tiers[tier]:
+            toks = norm(cid)
+            if all(t in toks for t in h):
+                extra = [t for t in toks if t not in h]
+                penalty = sum(3 for t in extra if t in BAD and t not in h) + len(extra)
+                cands.append((penalty, cid))
+        if cands:
+            cands.sort()
+            return cands[0][1], [c for _, c in cands[1:4]]
+    return None, []
 
 def main(env_path, out_path, lineup_path="lineup.txt"):
     with tempfile.TemporaryDirectory() as tmp:
         streams = json.load(open(fetch_streams(tmp, env_path), encoding="utf-8"))
-        ids = [i for url in GUIDES for i in load_ids(fetch_guide_ids(url, tmp))]
+        tiers = {}
+        for tier, url, suffix in guides.load_sources():
+            if tier > 0:   # tier 0 (locals) is matched by call sign, no need to download
+                tiers.setdefault(tier, []).extend(guide_ids(url, suffix, tmp))
     by_name = {}
     for s in streams:
         by_name.setdefault(s["name"], []).append(s)
@@ -97,7 +93,10 @@ def main(env_path, out_path, lineup_path="lineup.txt"):
         pick = matches[nth - 1] if len(matches) >= nth else None
         sid = pick["stream_id"] if pick else None
         logo = logo_override or (pick.get("stream_icon", "") if pick else "")
-        epg, alts = best_epg(hint, ids)
+        if hint == "*":   # no schedule exists anywhere: build_epg.py fills in hourly blocks
+            epg, alts = guides.readable_id(name, "placeholder"), []
+        else:
+            epg, alts = best_epg(hint, tiers)
         flag = []
         if not sid: flag.append("NO STREAM")
         if len(matches) > 1 and nth == 1: flag.append(f"{len(matches)} same-name streams")

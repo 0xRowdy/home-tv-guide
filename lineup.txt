@@ -1,6 +1,11 @@
 # Home TV lineup. One line per channel:
 #   number | group | display name | exact Smartiflix stream name | guide search hint (optional) | logo URL (optional)
-# The guide hint is resolved to an epgshare01 channel id by resolve_epg.py.
+# The guide hint is matched to a guide channel id by resolve.py (sources: guide_sources.txt).
+#   Hint forms: words from the guide id ("Food Network"), a call sign ("KUSA-DT"),
+#   "Food Network +3h" (West feed: the East schedule 3 hours later), or "*" when no
+#   schedule exists anywhere (the guide shows hourly blocks named after the channel).
+# Every channel should have a guide hint; HBO Family, ThrillerMax, MovieMax and OuterMax
+# were removed when Warner Bros. shut them down (Aug 2025).
 
 # ---------- Denver Locals ----------
 2   | Denver Locals | CW2 Denver (KWGN)            | US: CW 2 (KWGN) DERVER | KWGN-DT
@@ -11,8 +16,8 @@
 12  | Denver Locals | PBS12 Denver (KBDI)          | TV: DENVER, CO KBDI PBS 12 A3 HD (D11) DENVER ᶜᶦᵗʸ ᴿᴬᵂ | KBDI-DT | http://dtil.tmsimg.com/assets/s32356_ll_h15_ac.png?w=360&h=270
 20  | Denver Locals | My20 Denver (KTVD)           | TV: DENVER, CO KTVD MNT 20 A3 HD (D11) DENVER ᶜᶦᵗʸ ᴿᴬᵂ | KTVD-DT | http://dtil.tmsimg.com/assets/GNLZZGG0028Y3ZQ.png?w=360&h=270
 31  | Denver Locals | FOX31 Denver (KDVR)          | US: FOX 31 (KDVR) DENVER HD | KDVR-DT
-40  | Denver Locals | CBS News Colorado 24/7       | AT&T: CBS NEWS COLORADO ᴿᴬᵂ |
-41  | Denver Locals | Denver7 News 24/7            | PRIME: ABC DENVER NEWS (KMGH) ᴿᴬᵂ |
+40  | Denver Locals | CBS News Colorado 24/7       | PRIME: CBS NEWS COLORADO ᴿᴬᵂ | CBS News Colorado
+41  | Denver Locals | Denver7 News 24/7            | PRIME: ABC DENVER NEWS (KMGH) ᴿᴬᵂ | *
 
 # ---------- News ----------
 100 | News | CNN                     | US: CNN HD | CNN
@@ -27,11 +32,11 @@
 109 | News | C-SPAN                  | US: C-SPAN 1 HD | CSPAN
 110 | News | C-SPAN 2                | US: C-SPAN 2 HD | CSPAN2
 111 | News | The Weather Channel     | US: THE WEATHER CHANNEL HD | Weather Channel
-112 | News | FOX Weather             | AT&T: FOX WEATHER ᴿᴬᵂ |
+112 | News | FOX Weather             | AT&T: FOX WEATHER ᴿᴬᵂ | FOX Weather
 113 | News | ABC News Live           | US: ABC NEWS | ABC News Live
 114 | News | CBS News 24/7           | AT&T: CBS NEWS 24/7 ᴿᴬᵂ | CBS News
-115 | News | NBC News NOW            | AT&T: NBC NEWS NOW ᴿᴬᵂ |
-116 | News | LiveNOW from FOX        | US: LIVENOW FROM FOX |
+115 | News | NBC News NOW            | AT&T: NBC NEWS NOW ᴿᴬᵂ | NBC News NOW
+116 | News | LiveNOW from FOX        | US: LIVENOW FROM FOX | LiveNOW from FOX
 117 | News | BBC News                | US: BBC WORLD NEWS | BBC News North America
 118 | News | Scripps News            | AT&T: SCRIPPS NEWS ᴿᴬᵂ | Scripps News
 
@@ -134,30 +139,26 @@
 319 | Sports | ACC Network            | US: ACC NETWORK HD | ACC Network
 320 | Sports | beIN Sports            | US: BEIN SPORTS HD | beIN Sports USA
 321 | Sports | CBS Sports Golazo      | US: CBS SPORTS GALAZO NETWORK 4K | Golazo
-322 | Sports | Fubo Sports Network    | US: FUBO SPORTS NETWORK HD |
+322 | Sports | Fubo Sports Network    | US: FUBO SPORTS NETWORK HD | Fubo Sports Network
 323 | Sports | Fight Network          | US: FIGHT NETWORK HD | Fight Network
-324 | Sports | MAVTV                  | US: MAV TV HD |
+324 | Sports | Racer Network (MAVTV)  | US: MAV TV HD | RACER Network
 325 | Sports | Sportsman Channel      | US: SPORTSMAN CHANNEL HD | Sportsman Channel
 326 | Sports | SportsGrid             | AT&T: SPORTSGRID ᴿᴬᵂ | SportsGrid
 327 | Sports | WWE                    | US: WWE HD | WWE
-328 | Sports | Denver Nuggets Channel | AT&T: DENVER NUGGETS ᴿᴬᵂ |
-329 | Sports | Colorado Rockies Channel | AT&T: COLORADO ROCKIES ᴿᴬᵂ |
+328 | Sports | Denver Nuggets Channel | AT&T: DENVER NUGGETS ᴿᴬᵂ | NBA-DenverNuggets
+329 | Sports | Colorado Rockies Channel | AT&T: COLORADO ROCKIES ᴿᴬᵂ | MLB-ColoradoRockies
 
 # ---------- Premium Movies ----------
 500 | Premium Movies | HBO                    | US: HBO HD | HBO East
-501 | Premium Movies | HBO 2                  | US: HBO 2 HD | HBO2
-502 | Premium Movies | HBO Signature          | US: HBO SIGNATURE HD | HBO Signature
-503 | Premium Movies | HBO Family             | US: HBO FAMILY HD |
+501 | Premium Movies | HBO Hits               | US: HBO 2 HD | HBO Hits
+502 | Premium Movies | HBO Drama              | US: HBO SIGNATURE HD | HBO Drama
 504 | Premium Movies | HBO Comedy             | US: HBO COMEDY HD | HBO Comedy
-505 | Premium Movies | HBO Zone               | US: HBO ZONE HD | HBO Zone
+505 | Premium Movies | HBO Movies             | US: HBO ZONE HD | HBO Movies
 506 | Premium Movies | HBO West               | US: HBO WEST HD | HBO West
 510 | Premium Movies | Cinemax                | US: CINEMAX HD | Cinemax HD
-511 | Premium Movies | MoreMax                | US: MOREMAX HD |
-512 | Premium Movies | ActionMax              | US: ACTION MAX HD | ActionMax
-513 | Premium Movies | ThrillerMax            | US: CINEMAX THRILLERMAX HD |
-514 | Premium Movies | 5StarMax               | US: CINEMAX 5 STAR MAX | 5 StarMAX
-515 | Premium Movies | MovieMax               | US: MOVIEMAX HD |
-516 | Premium Movies | OuterMax               | US: OUTERMAX HD |
+511 | Premium Movies | Cinemax Hits           | US: MOREMAX HD | Cinemax Hits
+512 | Premium Movies | Cinemax Action         | US: ACTION MAX HD | Cinemax Action
+514 | Premium Movies | Cinemax Classics       | US: CINEMAX 5 STAR MAX | Cinemax Classics
 520 | Premium Movies | Paramount+ with Showtime | US: SHOWTIME HD | Paramount+ with Showtime
 521 | Premium Movies | Showtime 2             | US: SHOWTIME 2 HD | Showtime 2
 522 | Premium Movies | Showtime Showcase      | US: SHOWTIME SHOWCASE HD | Showtime Showcase
