@@ -2,7 +2,7 @@
 
 Usage: python3 check_streams.py <tvs/NAME.env> <resolved.tsv>... [--only 503,511]
 Samples a few seconds of each stream with ffmpeg and reports channels that are
-dead: no video, or pure black with no sound (how Smartiflix shows a dead feed).
+dead: no video, no audio track, or pure black with no sound (how Smartiflix shows a dead feed).
 The account allows one stream at a time, so this waits while someone is watching
 on that login, and checks one channel at a time (about 10 s each).
 """
@@ -30,6 +30,8 @@ def classify(text):
     loud = float(vol.group(1)) if vol else -91.0
     if max(ymax) <= 20 and loud < -80:
         return "BLACK+SILENT", f"{len(ymax)} frames"
+    if not re.search(r"Stream #0:\d+.*: Audio:", text):
+        return "NO AUDIO", f"{size.group(1) if size else '?'} video only"
     return "OK", f"{size.group(1) if size else '?'} audio {loud:.0f} dB"
 
 def run(url):

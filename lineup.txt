@@ -144,7 +144,6 @@
 324 | Sports | Racer Network (MAVTV)  | US: MAV TV HD | RACER Network
 325 | Sports | Sportsman Channel      | US: SPORTSMAN CHANNEL HD | Sportsman Channel
 326 | Sports | SportsGrid             | AT&T: SPORTSGRID ᴿᴬᵂ | SportsGrid
-327 | Sports | WWE                    | US: WWE HD | WWE
 328 | Sports | Denver Nuggets Channel | AT&T: DENVER NUGGETS ᴿᴬᵂ | NBA-DenverNuggets
 329 | Sports | Colorado Rockies Channel | AT&T: COLORADO ROCKIES ᴿᴬᵂ | MLB-ColoradoRockies
 
@@ -167,7 +166,7 @@
 525 | Premium Movies | Showtime Women         | US: SHOWTIME WOMEN HD | Showtime Women
 526 | Premium Movies | Showtime Family Zone   | US: SHOWTIME FAMILY ZONE HD | Showtime Familyzone
 527 | Premium Movies | SHO×BET                | US: SHOWTIME BET HD | SHO x BET
-528 | Premium Movies | The Movie Channel      | US: THE MOVIE CHANNEL HD | The Movie Channel
+528 | Premium Movies | The Movie Channel      | TV: THE MOVIE CHANNEL EAST ᴿᴬᵂ | The Movie Channel
 530 | Premium Movies | Starz                  | US: STARZ HD | Starz
 531 | Premium Movies | Starz Edge             | US: STARZ EDGE HD | Starz Edge
 532 | Premium Movies | Starz Cinema           | US: STARZ CINEMA HD | Starz Cinema
@@ -185,9 +184,9 @@
 546 | Premium Movies | MGM+ Hits              | AT&T: MGM+ HITS ᴿᴬᵂ | MGM+ Hits
 547 | Premium Movies | MGM+ Marquee           | AT&T: MGM+ MARQUEE ᴿᴬᵂ | MGM+ Marquee
 548 | Premium Movies | MGM+ Drive-In          | AT&T: MGM+ DRIVE-IN ᴿᴬᵂ | MGM+ Drive-In
-550 | Premium Movies | ScreenPix              | US: SCREENPIX HD | ScreenPix
-551 | Premium Movies | ScreenPix Action       | US: SCREENPIX ACTION HD | ScreenPix Action
-552 | Premium Movies | ScreenPix Voices       | US: SCREENPIX VOICES HD | ScreenPix Voices
+550 | Premium Movies | ScreenPix              | PRIME: SCREENPIX ᴿᴬᵂ | ScreenPix
+551 | Premium Movies | ScreenPix Action       | PRIME: SCREENPIX ACTION ᴿᴬᵂ | ScreenPix Action
+552 | Premium Movies | ScreenPix Voices       | PRIME: SCREENPIX VOICES ᴿᴬᵂ | ScreenPix Voices
 553 | Premium Movies | MoviePlex              | US: MOVIEPLEX HD | MoviePlex
 554 | Premium Movies | FX Movie Channel       | US: FX MOVIES | FX Movie Channel
 555 | Premium Movies | HDNet Movies           | US: HD NET MOVIES HD | HDNet Movies
