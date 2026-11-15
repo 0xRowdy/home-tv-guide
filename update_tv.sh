@@ -27,6 +27,9 @@ for name in $names; do
   fi
   python3 -I build_m3u.py $env out/$name.m3u $GUIDE $tsvs
   tv=$(grep '^TV=' $env | cut -d= -f2)
+  if [[ $tv == *.local:* ]]; then   # mDNS name (survives IP changes); adb is flaky over IPv6, so use IPv4
+    ip=$(python3 -I -c 'import socket, sys; print(socket.getaddrinfo(sys.argv[1], None, socket.AF_INET)[0][4][0])' ${tv%:*} 2>/dev/null) && tv=$ip:${tv##*:}
+  fi
   adb connect $tv >/dev/null 2>&1
   if [[ $(adb -s $tv get-state 2>/dev/null) == device ]] && adb -s $tv push out/$name.m3u "/sdcard/Download/Home TV.m3u" >/dev/null; then
     echo "copied to $tv. TiviMate picks it up on next start (or Settings > Playlists > Home TV > Update playlist)."
