@@ -22,6 +22,10 @@ MIN_AHEAD = dt.timedelta(hours=24)  # less guide than this counts as missing
 # Adult Swim's feed is dark while Cartoon Network has the channel; the guide just
 # stretches the last show over that gap, so relabel long gaps as off air.
 OFF_AIR_GAPS = {"AdultSwim.com.Cartoon.Network.us2": dt.timedelta(hours=6)}
+# Guide ids the TVs' playlists already use, whose source dropped the channel:
+# fill them from another source so the TVs keep a guide without a new playlist.
+# The original source still wins if the channel comes back there.
+MOVED = {"plex.tv.LiveNOW.from.FOX.plex": "LiveNOW.from.FOX.roku"}   # PLEX1 dropped it Dec 2026
 
 def load_lineup(paths=("lineup_resolved.tsv", "guide_extras.tsv")):
     wanted = {}
@@ -67,6 +71,8 @@ def main(cache_dir="cache"):
         m = re.fullmatch(r"(.+)\+(\d+)h", cid)
         base, shift = (m.group(1), dt.timedelta(hours=int(m.group(2)))) if m else (cid, dt.timedelta(0))
         copies.setdefault(base, []).append((cid, shift))
+        if base in MOVED:
+            copies.setdefault(MOVED[base], []).append((cid, shift))
     for tier, url, suffix in guides.load_sources():
         path = guides.download(url, cache_dir)
         for el in guides.elements(path, suffix):
